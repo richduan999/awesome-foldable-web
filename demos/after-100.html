@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Foldable-Ready Pricing Page (After)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; max-width: 100%; overflow-x: clip; font-family: system-ui, sans-serif; font-size: 16px; }
+    header { position: sticky; top: 0; padding: max(12px, env(safe-area-inset-top)) 16px 12px; max-height: 64px; background: #111; color: #fff; }
+    @media (max-height: 500px) { header { position: static; } }
+    .hero { width: min(100% - 2rem, 1100px); margin-inline: auto; min-height: 100vh; min-height: 100dvh; padding-block: 24px; }
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 680px) {
+      .pricing-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+    }
+    .btn { min-width: 44px; min-height: 44px; padding: 0 18px; }
+    .modal { width: min(calc(100vw - 2rem), 360px); background: #fff; border: 1px solid #ccc; padding: 16px; margin-top: 20px; }
+    @media (min-width: 700px) {
+      .modal { position: fixed; right: 24px; bottom: 24px; max-width: calc(50vw - 32px); }
+    }
+    .caption { font-size: 13px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+  </style>
+</head>
+<body>
+  <header>Compact Safe-Area Header</header>
+  <main class="hero">
+    <h1>Pricing</h1>
+    <div class="pricing-grid">
+      <div>Starter</div>
+      <div>Pro</div>
+    </div>
+    <button class="btn" type="button">Buy Now</button>
+    <p class="caption">Readable footnote text (13px)</p>
+    <div class="table-wrap">
+      <table><tr><td>Feature</td><td>Starter</td><td>Pro</td></tr></table>
+    </div>
+  </main>
+  <aside class="modal">Single-pane dialog off the center crease</aside>
+</body>
+</html>

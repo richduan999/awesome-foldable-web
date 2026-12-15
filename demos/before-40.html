@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1100, user-scalable=no">
+  <title>Broken Foldable Pricing Page (Before)</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; font-size: 16px; }
+    header { position: fixed; top: 0; left: 0; right: 0; height: 110px; background: #111; color: #fff; padding: 16px; }
+    .hero { width: 1100px; height: 100vh; padding: 130px 24px 24px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .btn { width: 32px; height: 28px; }
+    .modal { position: fixed; left: 50%; top: 50%; transform: translateX(-50%); width: 360px; background: #fff; border: 1px solid #ccc; padding: 16px; }
+    .caption { font-size: 10px; }
+    table { width: 960px; }
+    .cookie-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #222; color: #fff; }
+  </style>
+</head>
+<body>
+  <header>Sticky Header (110px)</header>
+  <main class="hero">
+    <h1>Pricing</h1>
+    <div class="pricing-grid">
+      <div>Starter</div>
+      <div>Pro</div>
+      <div>Team</div>
+    </div>
+    <button class="btn" type="button">Buy</button>
+    <p class="caption">Tiny footnote text (10px)</p>
+    <table><tr><td>Feature</td><td>Starter</td><td>Pro</td><td>Team</td></tr></table>
+  </main>
+  <aside class="modal">Centered modal straddling the fold crease</aside>
+  <div class="cookie-bar">Cookie consent banner</div>
+</body>
+</html>
