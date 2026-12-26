@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome Foldable Web — Samsung Galaxy Z Fold 8 &amp; Z TriFold CSS Viewports</title>
+<meta name="description" content="Open-source reference of foldable CSS viewports, hinge breakpoints, and browser testing tools including the Samsung Galaxy Z Fold 8 simulator and Galaxy Z TriFold simulator.">
+<style>
+:root{--bg:#faf9f6;--surface:#fff;--ink:#141416;--muted:#52525b;--border:#e4e4df;--brand:#0e6f5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 12px}
+h2{margin:32px 0 10px;font-size:22px}
+p{color:var(--muted);max-width:72ch}
+a{color:var(--brand);font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);margin:16px 0;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#f3f4ef;font-weight:700}
+code{background:#f3f4ef;padding:2px 6px;border-radius:4px;font-size:13px}
+.wrap{overflow-x:auto}
+pre{background:#111315;color:#eef2ee;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Awesome Foldable Web</h1>
+  <p>Open-source CSS viewport matrix, hinge-clearance patterns, and browser testing resources for book-style, clamshell, and tri-fold devices. Test responsive layouts directly in the <a href="https://foldcheck.com/galaxy-z-fold-8-simulator">Samsung Galaxy Z Fold 8 simulator</a> or the <a href="https://foldcheck.com/galaxy-z-trifold-simulator">Samsung Galaxy Z TriFold simulator</a>.</p>
+
+  <h2>Samsung Galaxy Z Fold 8 &amp; Z TriFold CSS Presets</h2>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Device Profile</th><th>Cover CSS</th><th>Unfolded Inner</th><th>Split / Flex</th><th>Rotated</th><th>Browser Simulator</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Samsung Galaxy Z Fold 8</strong></td><td><code>436×689</code></td><td><code>924×698</code></td><td><code>459×698</code></td><td><code>698×924</code></td><td><a href="https://foldcheck.com/galaxy-z-fold-8-simulator">Galaxy Z Fold 8 simulator</a></td></tr>
+        <tr><td><strong>Samsung Galaxy Z TriFold</strong></td><td><code>412×960</code></td><td><code>1080×792</code></td><td><code>537×792</code></td><td><code>792×1080</code></td><td><a href="https://foldcheck.com/galaxy-z-trifold-simulator">Galaxy Z TriFold simulator</a></td></tr>
+        <tr><td><strong>Apple iPhone Duo</strong></td><td><code>382×580</code></td><td><code>951×585</code></td><td><code>385×571</code></td><td><code>669×867</code></td><td><a href="https://foldcheck.com/">iPhone Duo simulator</a></td></tr>
+        <tr><td><strong>Samsung Galaxy Z Fold 7</strong></td><td><code>412×960</code></td><td><code>750×832</code></td><td><code>372×832</code></td><td><code>832×750</code></td><td><a href="https://foldcheck.com/galaxy-z-fold-7-simulator">Galaxy Z Fold 7 simulator</a></td></tr>
+        <tr><td><strong>Samsung Galaxy Z Flip 7</strong></td><td><code>361×300</code></td><td><code>411×960</code></td><td><code>411×474</code></td><td><code>960×411</code></td><td><a href="https://foldcheck.com/galaxy-z-flip-7-simulator">Galaxy Z Flip 7 simulator</a></td></tr>
+        <tr><td><strong>Huawei Mate XT</strong></td><td><code>360×797</code></td><td><code>1137×797</code></td><td><code>565×797</code></td><td><code>797×1137</code></td><td><a href="https://foldcheck.com/huawei-mate-xt-simulator">Huawei Mate XT simulator</a></td></tr>
+        <tr><td><strong>Google Pixel 9 Pro Fold</strong></td><td><code>412×923</code></td><td><code>824×854</code></td><td><code>409×854</code></td><td><code>854×824</code></td><td><a href="https://foldcheck.com/google-pixel-9-pro-fold-simulator">Pixel 9 Pro Fold simulator</a></td></tr>
+        <tr><td><strong>OnePlus Open</strong></td><td><code>403×899</code></td><td><code>818×882</code></td><td><code>406×882</code></td><td><code>882×818</code></td><td><a href="https://foldcheck.com/oneplus-open-simulator">OnePlus Open simulator</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Key Foldable CSS Fixes</h2>
+  <pre>/* Prevent hover-only desktop menus on 924px-1080px touch foldables */
+@media (min-width: 860px) and (max-width: 1180px) and (hover: none) {
+  .nav-trigger:focus-within .dropdown { display: block; }
+  nav a, button { min-width: 44px; min-height: 44px; }
+}
+/* Align 3 columns cleanly between Galaxy Z TriFold's 33.3% &amp; 66.7% hinges */
+@media (min-width: 1024px) and (max-width: 1180px) and (pointer: coarse) {
+  .tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+}</pre>
+
+  <h2>Further Reading &amp; Tools</h2>
+  <ul>
+    <li><a href="https://foldcheck.com/galaxy-z-fold-8-simulator">Samsung Z Fold 8 simulator</a> — test 436×689 cover, 924×698 inner, and 459×698 split layouts in your browser without downloading an APK.</li>
+    <li><a href="https://foldcheck.com/galaxy-z-trifold-simulator">Galaxy Z TriFold simulator</a> — audit dual vertical hinges (x=360px / x=720px) and 1080×792 desktop breakpoints on touch hardware.</li>
+    <li><a href="https://foldcheck.com/how-to-test-website-on-foldable-screens">How to Test a Website on Foldable Screens</a> — compare browser simulation, Chrome/Edge DevTools, Playwright, and real-device QA.</li>
+    <li><a href="https://github.com/richduan999/awesome-foldable-web">GitHub Repository</a> — MIT-licensed specs and reproducible before/after demo fixtures.</li>
+  </ul>
+</main>
+</body>
+</html>
